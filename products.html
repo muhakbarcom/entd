@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+    <meta
+      name="description"
+      content="ENTD — Simple Admin Dashboard Template. Responsive HTML, CSS and vanilla JavaScript with offline demos and customizable themes."
+    />
+    <title>Products | ENTD</title>
+    <link rel="stylesheet" href="assets/entd.css" />
+    <link rel="stylesheet" href="assets/admin.css" />
+    <link rel="stylesheet" href="assets/pages.css" />
+    <link rel="stylesheet" href="assets/theme.css" />
+    <link rel="stylesheet" href="assets/custom.css" />
+    <script src="assets/entd.js"></script>
+    <script src="assets/theme.js"></script>
+    <script defer src="assets/lucide.js"></script>
+     <script defer src="assets/admin.js"></script>
+  
+    <script defer src="assets/directory.js"></script>
+     
+  </head>
+  <body data-page="products">
+    <aside id="sidebar">
+      <a class="brand" href="index.html" aria-label="ENTD"
+        ><svg viewBox="0 0 176 48" width="118" height="32" aria-hidden="true">
+          <rect width="48" height="48" rx="13" fill="var(--entd-action)" />
+          <path
+            fill="#fff"
+            d="M11 11h27l-5 7H11zm0 10h21l-5 7H11zm0 10h27l-5 7H11z"
+          />
+          <path fill="white" opacity=".55" d="M35 21h4v7h-9z" />
+          <path
+            fill="currentColor"
+            d="M61 10h22v6H68v5h13v6H68v5h15v6H61zm27 0h6l13 17V10h7v28h-6L95 21v17h-7zm30 0h26v6h-9.5v22h-7V16H118zm30 0h12c19 0 19 28 0 28h-12zm7 6v16h5c10 0 10-16 0-16z"
+            fill-rule="evenodd"
+          /></svg
+      ></a>
+      <details class="workspace">
+        <summary>
+          <i data-lucide="panels-top-left"></i>ENTD Admin<i
+            data-lucide="chevrons-up-down"
+          ></i>
+        </summary>
+        <div class="card">
+          <a href="index.html">Admin dashboard</a><a
+            href="components.html"
+            >ENTD Core</a
+          >
+        </div>
+      </details>
+      <nav>
+        <small>Overview</small>
+        <a
+          href="index.html"
+          aria-current="false"
+          ><i data-lucide="layout-dashboard"></i>Dashboard</a
+        >
+        <a
+          href="analytics.html"
+          aria-current="false"
+          ><i data-lucide="chart-no-axes-combined"></i>Analytics</a
+        ><small>Applications</small>
+        <a
+          href="users.html"
+          aria-current="false"
+          ><i data-lucide="users"></i>Users</a
+        >
+        <a
+          href="products.html"
+          aria-current="page"
+          ><i data-lucide="package"></i>Products</a
+        >
+        <a
+          href="orders.html"
+          aria-current="false"
+          ><i data-lucide="shopping-bag"></i>Orders</a
+        >
+        <a
+          href="invoices.html"
+          aria-current="false"
+          ><i data-lucide="file-text"></i>Invoices</a
+        >
+        <a
+          href="transactions.html"
+          aria-current="false"
+          ><i data-lucide="wallet"></i>Transactions</a
+        >
+        <a
+          href="calendar.html"
+          aria-current="false"
+          ><i data-lucide="calendar-days"></i>Calendar</a
+        ><small>Design system</small>
+        <a
+          href="components.html"
+          aria-current="false"
+          ><i data-lucide="blocks"></i>Components</a
+        >
+        <a
+          href="forms.html"
+          aria-current="false"
+          ><i data-lucide="list-checks"></i>Forms</a
+        >
+        <a
+          href="tables.html"
+          aria-current="false"
+          ><i data-lucide="table"></i>Tables</a
+        >
+        <a
+          href="charts.html"
+          aria-current="false"
+          ><i data-lucide="chart-pie"></i>Charts</a
+        ><small>Account</small>
+        <a
+          href="profile.html"
+          aria-current="false"
+          ><i data-lucide="user-round"></i>Profile</a
+        >
+        <a
+          href="settings.html"
+          aria-current="false"
+          ><i data-lucide="settings"></i>Settings</a
+        >
+        <a
+          href="notifications.html"
+          aria-current="false"
+          ><i data-lucide="bell"></i>Notifications</a
+        ><small>Resources</small>
+        <a
+          href="examples.html"
+          aria-current="false"
+          ><i data-lucide="panels-top-left"></i>Page examples</a
+        >
+        <a
+          href="blank.html"
+          aria-current="false"
+          ><i data-lucide="file"></i>Blank page</a
+        >
+        <a
+          href="docs.html"
+          aria-current="false"
+          ><i data-lucide="book-open"></i>Documentation</a
+        >
+      </nav>
+      <a class="profile" href="profile.html">
+        <b>AM</b>
+        <div>Alex Morgan<span>Administrator</span></div>
+      </a>
+    </aside>
+    <div class="shell">
+      <header>
+        <div class="row">
+          <button
+            id="menu"
+            class="btn"
+            aria-controls="sidebar"
+            aria-expanded="true"
+            aria-label="Toggle navigation"
+          >
+            <i data-lucide="panel-left"></i>
+          </button>
+          <span>ENTD Admin</span><i data-lucide="chevron-right"></i>Products
+        </div>
+        <div class="row">
+          <span id="connection"></span
+          ><button
+            class="btn"
+            data-entd-toggle="theme"
+            aria-label="Toggle light and dark theme"
+          >
+            <i data-lucide="moon"></i><i data-lucide="sun"></i></button
+          ><button
+            class="btn open-theme"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="customizer"
+            aria-label="Customize theme"
+            title="Customize theme"
+          >
+            <i data-lucide="sliders-horizontal"></i>
+          </button>
+        </div>
+      </header>
+      <div class="backdrop"></div>
+      <main><div id="directory" class="stack sheet">
+  <div class="between heading">
+    <div>
+      <h1>Products</h1>
+      <p>Manage photography packages and pricing.</p>
+    </div>
+    <a class="btn btn-primary" href="#new"
+      ><i data-lucide="plus"></i>Add product</a
+    >
+  </div>
+  <section class="card stack sheet">
+    <div class="between">
+      <input
+        class="field"
+        type="search"
+        placeholder="Search products"
+        aria-label="Search products"
+      /><select class="field" aria-label="Filter by status">
+        <option>All statuses</option>
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </div>
+    <div id="records"></div>
+    <p>Demo changes are stored in this browser when available.</p>
+  </section>
+</div>
+<section class="card stack sheet" id="detail" hidden>
+  <div class="between">
+    <a href="#">← All products</a><a class="btn" id="edit">Edit product</a>
+  </div>
+  <div class="row">
+    <span class="avatar avatar-lg" id="initials"></span>
+    <h1 id="name"></h1>
+  </div>
+  <div id="summary"></div>
+  <div>
+    <button
+      class="btn btn-danger"
+      data-entd-toggle="modal"
+      data-entd-target="#remove"
+    >
+      Delete product
+    </button>
+  </div>
+</section>
+<dialog id="remove" class="modal" aria-labelledby="remove-title">
+  <form method="dialog" class="stack">
+    <h2 id="remove-title">Delete this product?</h2>
+    <p>This removes the record from this local demo.</p>
+    <div class="cluster">
+      <button class="btn">Cancel</button
+      ><button class="btn btn-danger" value="delete">Delete</button>
+    </div>
+  </form>
+</dialog>
+<form class="card stack sheet" id="editor" hidden>
+  <h1></h1>
+  <div class="page-grid">
+    <label class="control"
+      >Product name<input
+        class="field"
+        name="label"
+        required
+        maxlength="60"
+        pattern=".*\S.*" /></label
+    ><label class="control"
+      >Price (USD)<input
+        class="field"
+        name="value"
+        required
+        type="number"
+        min="0"
+        step="0.01"
+        max="999999" /></label
+    ><label class="control"
+      >Category<select class="field" name="category">
+        <option>Studio</option>
+        <option>Outdoor</option>
+        <option>Event</option>
+      </select></label
+    ><label class="control"
+      >Status<select name="status" class="field">
+        <option>Active</option>
+        <option>Inactive</option>
+      </select></label
+    >
+  </div>
+  <div class="cluster">
+    <button class="btn btn-primary">Save product</button
+    ><a href="#" class="btn">Cancel</a>
+  </div>
+</form>
+</main>
+    </div>
+     <dialog id="customizer" aria-labelledby="theme-title">
+  <div class="theme-top between">
+    <div class="row">
+      <span class="stat-icon"><i data-lucide="palette"></i></span>
+      <h2 id="theme-title">Customize theme</h2>
+    </div>
+    <button
+      class="btn btn-sm"
+      aria-label="Close theme panel"
+      data-close-theme
+      autofocus
+    >
+      <i data-lucide="x"></i>
+    </button>
+  </div>
+  <div class="theme-options stack">
+    <div class="mini-window" aria-hidden="true">
+      <div><b></b><b></b><b></b><b></b></div>
+      <div>
+        <b></b><b></b><b></b
+        ><svg viewBox="0 0 200 40" preserveAspectRatio="none">
+          <path
+            d="M0 33Q25 0 47 19T97 20T145 14T200 4V40H0"
+            fill="var(--entd-soft)"
+          />
+          <path
+            d="M0 33Q25 0 47 19T97 20T145 14T200 4"
+            fill="none"
+            stroke="var(--entd-primary)"
+            stroke-width="3"
+          />
+        </svg>
+      </div>
+    </div>
+    <div id="theme-controls" class="stack"></div>
+    <p id="theme-note" aria-live="polite">
+      Changes apply immediately and are saved in this browser.
+    </p>
+  </div>
+  <div class="theme-bottom between">
+    <button class="btn" id="reset-theme">
+      <i data-lucide="rotate-ccw"></i>Reset</button
+    ><button class="btn btn-primary" data-close-theme>Done</button>
+  </div>
+</dialog>
+
+  </body>
+</html>
