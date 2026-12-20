@@ -9,4 +9,4 @@ Use Node.js 24, npm and Google Chrome. Run `npm ci`, then `npm run dev`. Make ch
 
 For bug reports, include the page, browser, viewport and steps to reproduce. Do not share credentials or private records. Please report sensitive issues privately to the maintainers.
 
-An optional GitHub Actions workflow is included in [docs/ci.yml](docs/ci.yml). To enable it in your own repository, copy it to `.github/workflows/ci.yml`.
+[Verify ENTD](.github/workflows/ci.yml) runs on pushes and pull requests. It checks formatting, audits dependencies, runs the offline browser tests and builds the release packages.
