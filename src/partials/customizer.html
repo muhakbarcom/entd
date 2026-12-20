@@ -1,0 +1,45 @@
+﻿<dialog id="customizer" aria-labelledby="theme-title">
+  <div class="theme-top between">
+    <div class="row">
+      <span class="stat-icon"><i data-lucide="palette"></i></span>
+      <h2 id="theme-title">Customize theme</h2>
+    </div>
+    <button
+      class="btn btn-sm"
+      aria-label="Close theme panel"
+      data-close-theme
+      autofocus
+    >
+      <i data-lucide="x"></i>
+    </button>
+  </div>
+  <div class="theme-options stack">
+    <div class="mini-window" aria-hidden="true">
+      <div><b></b><b></b><b></b><b></b></div>
+      <div>
+        <b></b><b></b><b></b
+        ><svg viewBox="0 0 200 40" preserveAspectRatio="none">
+          <path
+            d="M0 33Q25 0 47 19T97 20T145 14T200 4V40H0"
+            fill="var(--entd-soft)"
+          />
+          <path
+            d="M0 33Q25 0 47 19T97 20T145 14T200 4"
+            fill="none"
+            stroke="var(--entd-primary)"
+            stroke-width="3"
+          />
+        </svg>
+      </div>
+    </div>
+    <div id="theme-controls" class="stack"></div>
+    <p id="theme-note" aria-live="polite">
+      Changes apply immediately and are saved in this browser.
+    </p>
+  </div>
+  <div class="theme-bottom between">
+    <button class="btn" id="reset-theme">
+      <i data-lucide="rotate-ccw"></i>Reset</button
+    ><button class="btn btn-primary" data-close-theme>Done</button>
+  </div>
+</dialog>

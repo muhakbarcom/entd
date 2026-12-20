@@ -1,0 +1,57 @@
+﻿<div class="between heading">
+  <div>
+    <h1>Forms</h1>
+    <p>A responsive booking form with native validation.</p>
+  </div>
+  <a href="components.html#text-inputs">Form elements →</a>
+</div>
+<form class="card stack sheet">
+  <h2>Customer information</h2>
+  <div class="page-grid">
+    <label class="control"
+      >Full name<input
+        class="field"
+        name="customer"
+        required
+        maxlength="60"
+        pattern=".*\S.*"
+        placeholder="Sofia Chen" /></label
+    ><label class="control"
+      >Email address<input
+        class="field"
+        type="email"
+        name="email"
+        required
+        placeholder="sofia@example.com"
+      /><small class="error">Enter a valid email.</small></label
+    >
+  </div>
+  <hr />
+  <h2>Session details</h2>
+  <div class="page-grid">
+    <label class="control"
+      >Service<select class="field" name="service">
+        <option>Portrait</option>
+        <option>Wedding</option>
+        <option>Family</option>
+        <option>Event</option>
+      </select></label
+    ><label class="control"
+      >Session date<input type="date" class="field" name="date" required
+    /></label>
+  </div>
+  <label class="control"
+    >Special requests<textarea
+      name="notes"
+      class="field"
+      rows="3"
+    ></textarea></label
+  ><label class="choice"
+    ><input type="checkbox" required />I have reviewed the booking
+    details.</label
+  >
+  <div class="cluster">
+    <button class="btn btn-primary">Validate booking</button
+    ><button type="reset" class="btn">Reset</button>
+  </div>
+</form>

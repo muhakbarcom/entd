@@ -1,0 +1,91 @@
+﻿<div id="directory" class="stack sheet">
+  <div class="between heading">
+    <div>
+      <h1>Users</h1>
+      <p>Manage team members and workspace roles.</p>
+    </div>
+    <a class="btn btn-primary" href="#new"
+      ><i data-lucide="plus"></i>Add user</a
+    >
+  </div>
+  <section class="card stack sheet">
+    <div class="between">
+      <input
+        class="field"
+        type="search"
+        placeholder="Search users"
+        aria-label="Search users"
+      /><select class="field" aria-label="Filter by status">
+        <option>All statuses</option>
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </div>
+    <div id="records"></div>
+    <p>Demo changes are stored in this browser when available.</p>
+  </section>
+</div>
+<section class="card stack sheet" id="detail" hidden>
+  <div class="between">
+    <a href="#">← All users</a><a class="btn" id="edit">Edit user</a>
+  </div>
+  <div class="row">
+    <span class="avatar avatar-lg" id="initials"></span>
+    <h1 id="name"></h1>
+  </div>
+  <div id="summary"></div>
+  <div>
+    <button
+      class="btn btn-danger"
+      data-entd-toggle="modal"
+      data-entd-target="#remove"
+    >
+      Delete user
+    </button>
+  </div>
+</section>
+<dialog id="remove" class="modal" aria-labelledby="remove-title">
+  <form method="dialog" class="stack">
+    <h2 id="remove-title">Delete this user?</h2>
+    <p>This removes the record from this local demo.</p>
+    <div class="cluster">
+      <button class="btn">Cancel</button
+      ><button class="btn btn-danger" value="delete">Delete</button>
+    </div>
+  </form>
+</dialog>
+<form class="card stack sheet" id="editor" hidden>
+  <h1></h1>
+  <div class="page-grid">
+    <label class="control"
+      >Full name<input
+        class="field"
+        name="label"
+        required
+        maxlength="60"
+        pattern=".*\S.*" /></label
+    ><label class="control"
+      >Email address<input
+        class="field"
+        name="value"
+        required
+        type="email"
+        maxlength="100" /></label
+    ><label class="control"
+      >Role<select class="field" name="category">
+        <option>Administrator</option>
+        <option>Photographer</option>
+        <option>Editor</option>
+      </select></label
+    ><label class="control"
+      >Status<select name="status" class="field">
+        <option>Active</option>
+        <option>Inactive</option>
+      </select></label
+    >
+  </div>
+  <div class="cluster">
+    <button class="btn btn-primary">Save user</button
+    ><a href="#" class="btn">Cancel</a>
+  </div>
+</form>

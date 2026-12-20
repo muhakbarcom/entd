@@ -1,0 +1,42 @@
+﻿<div class="between heading">
+  <div>
+    <h1>Calendar</h1>
+    <p>Select a day to review or schedule a session.</p>
+  </div>
+  <button class="btn" id="today-button">Today</button>
+</div>
+<div class="page-grid">
+  <section class="card stack sheet">
+    <div class="between">
+      <button class="btn btn-sm" id="prev" aria-label="Previous month">
+        ←
+      </button>
+      <h2 id="month"></h2>
+      <button class="btn btn-sm" id="next" aria-label="Next month">→</button>
+    </div>
+    <div class="calendar-grid"></div>
+    <p>Green dots mark scheduled sessions.</p>
+  </section>
+  <section class="card stack sheet">
+    <h2 id="day"></h2>
+    <div id="agenda"></div>
+    <hr />
+    <form class="stack">
+      <label class="control"
+        >Session name<input
+          class="field"
+          required
+          maxlength="60"
+          pattern=".*\S.*"
+          name="title"
+          placeholder="Studio portrait" /></label
+      ><label class="control"
+        >Start time<input
+          type="time"
+          class="field"
+          name="time"
+          required /></label
+      ><button class="btn btn-primary">Add session</button>
+    </form>
+  </section>
+</div>

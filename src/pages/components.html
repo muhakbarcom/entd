@@ -1,0 +1,610 @@
+﻿<div class="catalog-head">
+  <div>
+    <h1>Components</h1>
+    <p>Preview ENTD Core and copy the HTML into your project.</p>
+  </div>
+  <details>
+    <summary>Using ENTD Core</summary>
+    <pre>
+&lt;link rel="stylesheet" href="assets/entd.css"&gt;
+&lt;script src="assets/entd.js"&gt;&lt;/script&gt;</pre>
+    <p>
+      Use unique IDs for each instance. Call ENTD.init() after adding paginated
+      content dynamically.
+    </p>
+  </details>
+</div>
+<div class="catalog-intro">
+  <div class="catalog-filter" role="group" aria-label="Component category">
+    <button type="button">All</button><button type="button">Basics</button
+    ><button type="button">Forms</button
+    ><button type="button">Navigation</button
+    ><button type="button">Feedback</button
+    ><button type="button">Data display</button>
+  </div>
+  <input
+    type="search"
+    class="field"
+    id="find-component"
+    aria-label="Search components"
+    placeholder="Search components"
+  />
+</div>
+<p id="count" aria-live="polite"></p>
+<div class="card empty" id="no-results" hidden>
+  <strong>No matching components</strong
+  ><button type="button" class="btn" id="reset-filter">Clear filters</button>
+</div>
+<div class="catalog">
+  <section class="card example" id="buttons" data-group="Basics">
+    <div class="between">
+      <h2><a href="#buttons">Buttons</a></h2>
+    </div>
+    <p class="description">Use one primary action per group.</p>
+    <div class="preview">
+      <div class="cluster">
+        <button type="button" class="btn btn-primary">Save changes</button
+        ><button type="button" class="btn">Cancel</button
+        ><button type="button" class="btn btn-soft">Edit</button
+        ><button type="button" class="btn btn-danger">Delete</button
+        ><button type="button" class="btn btn-ghost">Skip</button
+        ><button type="button" class="btn" disabled>Disabled</button>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="badges" data-group="Basics">
+    <div class="between">
+      <h2><a href="#badges">Badges</a></h2>
+    </div>
+    <p class="description">Pair each status color with a readable label.</p>
+    <div class="preview">
+      <span class="badge">New</span
+      ><span class="badge badge-success">Completed</span
+      ><span class="badge badge-info">Ongoing</span
+      ><span class="badge badge-warning">Pending</span
+      ><span class="badge badge-danger">Cancelled</span>
+    </div>
+  </section>
+  <section class="card example" id="avatars" data-group="Basics">
+    <div class="between">
+      <h2><a href="#avatars">Avatars</a></h2>
+    </div>
+    <p class="description">Initials, presence and overlapping team members.</p>
+    <div class="preview">
+      <span class="avatar avatar-lg online" aria-label="Alex Morgan, online"
+        >AM</span
+      ><span class="avatar" data-tone="info">SC</span
+      ><span class="avatar avatar-sm" data-tone="warning">JW</span>
+      <div class="avatar-group">
+        <span class="avatar">OS</span
+        ><span class="avatar" data-tone="success">MP</span
+        ><span class="avatar" data-tone="info">LR</span
+        ><span class="avatar">+3</span>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="cards" data-group="Basics">
+    <div class="between">
+      <h2><a href="#cards">Cards</a></h2>
+    </div>
+    <p class="description">Group related content and actions in a surface.</p>
+    <div class="preview">
+      <article class="card stack">
+        <strong>Studio workspace</strong
+        ><span>12 members · 3 active projects</span>
+        <div class="cluster">
+          <span class="badge badge-success">Active</span
+          ><span class="badge">Team plan</span>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="card example" id="statistic-cards" data-group="Basics">
+    <div class="between">
+      <h2><a href="#statistic-cards">Statistic cards</a></h2>
+    </div>
+    <p class="description">
+      Use a short label, a headline number and supporting text.
+    </p>
+    <div class="preview">
+      <div class="card stat-card">
+        <div class="stat-label">
+          Active customers<span class="stat-icon success">AC</span>
+        </div>
+        <strong>1,894</strong><small>76.2% of all customers</small>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="accordions" data-group="Basics">
+    <div class="between">
+      <h2><a href="#accordions">Accordions</a></h2>
+    </div>
+    <p class="description">Expand a section with Enter or Space.</p>
+    <div class="preview">
+      <div class="accordion">
+        <details open>
+          <summary>Can I use Core on its own?</summary>
+          <p>Yes. Include entd.css and entd.js in your page.</p>
+        </details>
+        <details>
+          <summary>Where do I change the colors?</summary>
+          <p>Override the --entd- variables in your own stylesheet.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="text-inputs" data-group="Forms">
+    <div class="between">
+      <h2><a href="#text-inputs">Text inputs</a></h2>
+    </div>
+    <p class="description">Use visible labels and optional help text.</p>
+    <div class="preview">
+      <div class="stack">
+        <label class="control"
+          >Full name<input
+            class="field"
+            autocomplete="name"
+            placeholder="Alex Morgan" /></label
+        ><label class="control"
+          >Notes<textarea
+            rows="2"
+            class="field"
+            placeholder="Add a note"
+          ></textarea
+          ><small>Visible to your team.</small></label
+        >
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="select-and-date" data-group="Forms">
+    <div class="between">
+      <h2><a href="#select-and-date">Select and date</a></h2>
+    </div>
+    <p class="description">
+      Native controls preserve platform keyboard support.
+    </p>
+    <div class="preview">
+      <div class="stack">
+        <label class="control"
+          >Service<select class="field">
+            <option>Portrait</option>
+            <option>Wedding</option>
+            <option>Family</option>
+          </select></label
+        ><label class="control"
+          >Session date<input type="date" class="field"
+        /></label>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="checkboxes-and-radios" data-group="Forms">
+    <div class="between">
+      <h2><a href="#checkboxes-and-radios">Checkboxes and radios</a></h2>
+    </div>
+    <p class="description">
+      Use checkboxes for multiple choices and radio buttons for one.
+    </p>
+    <div class="preview">
+      <div class="stack">
+        <label class="choice"
+          ><input type="checkbox" checked /> Email notifications</label
+        >
+        <div class="cluster" role="radiogroup" aria-label="Digest frequency">
+          <label class="choice"
+            ><input type="radio" name="digest" checked /> Daily</label
+          ><label class="choice"
+            ><input type="radio" name="digest" /> Weekly</label
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="switches-and-ranges" data-group="Forms">
+    <div class="between">
+      <h2><a href="#switches-and-ranges">Switches and ranges</a></h2>
+    </div>
+    <p class="description">Toggle a preference or adjust a numeric value.</p>
+    <div class="preview">
+      <div class="stack">
+        <label class="choice"
+          ><input type="checkbox" role="switch" checked /> Auto-save
+          edits</label
+        ><label class="control"
+          >Preview quality<input type="range" class="field" value="75"
+        /></label>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="file-inputs" data-group="Forms">
+    <div class="between">
+      <h2><a href="#file-inputs">File inputs</a></h2>
+    </div>
+    <p class="description">
+      Choose a local image for a profile. No file is uploaded.
+    </p>
+    <div class="preview">
+      <label class="control"
+        >Profile picture<input type="file" accept="image/*" class="field"
+      /></label>
+    </div>
+  </section>
+  <section class="card example" id="form-validation" data-group="Forms">
+    <div class="between">
+      <h2><a href="#form-validation">Form validation</a></h2>
+    </div>
+    <p class="description">
+      Try an invalid address, then correct it. This demo stays local.
+    </p>
+    <div class="preview">
+      <form class="stack" data-entd-demo>
+        <label class="control"
+          >Email address<input
+            class="field"
+            type="email"
+            required
+            placeholder="name@example.com"
+            aria-describedby="email-error"
+          /><small class="error" id="email-error"
+            >Enter a valid email address.</small
+          ></label
+        >
+        <div class="cluster">
+          <button type="submit" class="btn btn-primary">Validate email</button
+          ><button type="reset" class="btn">Reset</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section class="card example" id="dropdowns" data-group="Navigation">
+    <div class="between">
+      <h2><a href="#dropdowns">Dropdowns</a></h2>
+    </div>
+    <p class="description">Open the action list and press Escape to dismiss.</p>
+    <div class="preview">
+      <details class="dropdown">
+        <summary class="btn">Order actions</summary>
+        <div class="dropdown-list">
+          <button
+            type="button"
+            data-entd-toggle="toast"
+            data-entd-target="Preview ready"
+          >
+            Preview invoice</button
+          ><button
+            type="button"
+            data-entd-toggle="toast"
+            data-entd-target="Order marked for review"
+          >
+            Flag for review
+          </button>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="card example" id="tabs" data-group="Navigation">
+    <div class="between">
+      <h2><a href="#tabs">Tabs</a></h2>
+    </div>
+    <p class="description">Use the arrow keys, Home or End to switch panels.</p>
+    <div class="preview">
+      <div class="tabs">
+        <div role="tablist" aria-label="Project">
+          <button
+            type="button"
+            role="tab"
+            id="summary-tab"
+            aria-selected="true"
+            aria-controls="summary-panel"
+          >
+            Overview</button
+          ><button
+            type="button"
+            role="tab"
+            id="team-tab"
+            aria-selected="false"
+            tabindex="-1"
+            aria-controls="team-panel"
+          >
+            Team
+          </button>
+        </div>
+        <div
+          id="summary-panel"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="summary-tab"
+        >
+          Three sessions are scheduled this week.
+        </div>
+        <div
+          id="team-panel"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="team-tab"
+          hidden
+        >
+          Alex Morgan and Sofia Chen
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="breadcrumbs" data-group="Navigation">
+    <div class="between">
+      <h2><a href="#breadcrumbs">Breadcrumbs</a></h2>
+    </div>
+    <p class="description">Use aria-current for the active location.</p>
+    <div class="preview">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Dashboard</a><span aria-hidden="true">/</span
+        ><span aria-current="page">Components</span>
+      </nav>
+    </div>
+  </section>
+  <section class="card example" id="pagination" data-group="Navigation">
+    <div class="between">
+      <h2><a href="#pagination">Pagination</a></h2>
+    </div>
+    <p class="description">
+      Set data-entd-pages to the number of records per page.
+    </p>
+    <div class="preview">
+      <div data-entd-pages="2" class="stack">
+        <div data-item>01 · Family portraits</div>
+        <div data-item>02 · Team headshots</div>
+        <div data-item>03 · Wedding album</div>
+        <div data-item>04 · Studio portraits</div>
+        <div data-item>05 · Product shoot</div>
+        <nav class="pagination" aria-label="Result pages"></nav>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="alerts" data-group="Feedback">
+    <div class="between">
+      <h2><a href="#alerts">Alerts</a></h2>
+    </div>
+    <p class="description">Inline messages with optional dismissal.</p>
+    <div class="preview">
+      <div class="stack">
+        <div class="alert" data-tone="info">
+          Your trial ends in seven days.<button
+            type="button"
+            aria-label="Dismiss"
+            data-entd-dismiss
+          >
+            ×
+          </button>
+        </div>
+        <div class="alert" data-tone="success">All changes saved.</div>
+        <div class="alert" data-tone="warning">Only two slots left.</div>
+        <div class="alert" data-tone="danger">Unable to load the invoice.</div>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="modals" data-group="Feedback">
+    <div class="between">
+      <h2><a href="#modals">Modals</a></h2>
+    </div>
+    <p class="description">
+      A native dialog with focus management and Escape support.
+    </p>
+    <div class="preview">
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-entd-toggle="modal"
+        data-entd-target="#example"
+      >
+        Open modal
+      </button>
+      <dialog class="modal" id="example" aria-labelledby="dialog-title">
+        <form method="dialog" class="stack">
+          <h2 id="dialog-title">Session details</h2>
+          <p>Portrait session · Studio A</p>
+          <div class="cluster">
+            <button type="submit" class="btn btn-primary">Close</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </section>
+  <section class="card example" id="toasts" data-group="Feedback">
+    <div class="between">
+      <h2><a href="#toasts">Toasts</a></h2>
+    </div>
+    <p class="description">
+      Use short confirmations for actions that finish immediately.
+    </p>
+    <div class="preview">
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-entd-toggle="toast"
+        data-entd-target="Changes saved"
+      >
+        Show toast</button
+      ><button
+        type="button"
+        class="btn"
+        data-entd-toggle="toast"
+        data-tone="info"
+        data-entd-target="Export queued"
+      >
+        Info</button
+      ><button
+        type="button"
+        class="btn"
+        data-entd-toggle="toast"
+        data-tone="danger"
+        data-entd-target="Unable to save"
+      >
+        Error
+      </button>
+    </div>
+  </section>
+  <section class="card example" id="tooltips" data-group="Feedback">
+    <div class="between">
+      <h2><a href="#tooltips">Tooltips</a></h2>
+    </div>
+    <p class="description">
+      Hover or focus the button. Press Escape to hide the hint.
+    </p>
+    <div class="preview">
+      <span class="tip"
+        ><button type="button" class="btn" aria-describedby="tip-help">
+          Storage limit</button
+        ><span role="tooltip" id="tip-help">10 GB per workspace</span></span
+      >
+    </div>
+  </section>
+  <section class="card example" id="progress" data-group="Feedback">
+    <div class="between">
+      <h2><a href="#progress">Progress</a></h2>
+    </div>
+    <p class="description">Label each bar with its actual value.</p>
+    <div class="preview">
+      <label class="control stack"
+        >Storage used · 72%<progress class="progress" value="72" max="100">
+          72%
+        </progress></label
+      >
+    </div>
+  </section>
+  <section class="card example" id="skeletons" data-group="Feedback">
+    <div class="between">
+      <h2><a href="#skeletons">Skeletons</a></h2>
+    </div>
+    <p class="description">
+      Placeholder lines for content that is still loading.
+    </p>
+    <div class="preview">
+      <div class="stack" aria-busy="true" aria-label="Loading profile">
+        <span class="skeleton short"></span><span class="skeleton"></span
+        ><span class="skeleton"></span>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="spinners" data-group="Feedback">
+    <div class="between">
+      <h2><a href="#spinners">Spinners</a></h2>
+    </div>
+    <p class="description">Pair the animation with a visible loading label.</p>
+    <div class="preview">
+      <button type="button" class="btn btn-primary" disabled>
+        <span class="spinner" aria-hidden="true"></span>Saving…</button
+      ><span class="spinner" aria-label="Loading"></span>
+    </div>
+  </section>
+  <section class="card example" id="empty-states" data-group="Feedback">
+    <div class="between">
+      <h2><a href="#empty-states">Empty states</a></h2>
+    </div>
+    <p class="description">Explain why the list is empty and how to proceed.</p>
+    <div class="preview">
+      <div class="empty">
+        <strong>No sessions yet</strong>Create a booking to see it here.
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="basic-tables" data-group="Data display">
+    <div class="between">
+      <h2><a href="#basic-tables">Basic tables</a></h2>
+    </div>
+    <p class="description">Use a scroll container for wide data.</p>
+    <div class="preview">
+      <div class="table-wrap">
+        <table class="table" aria-label="Session list">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Sessions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-item>
+              <td>Sofia Chen</td>
+              <td>14</td>
+            </tr>
+            <tr data-item>
+              <td>Alex Morgan</td>
+              <td>5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="data-tables" data-group="Data display">
+    <div class="between">
+      <h2><a href="#data-tables">Data tables</a></h2>
+    </div>
+    <p class="description">
+      Search customers or select a column heading to sort.
+    </p>
+    <div class="preview">
+      <div class="stack" data-entd-pages="3">
+        <input
+          class="field"
+          type="search"
+          placeholder="Search customers"
+          aria-label="Search customers"
+        />
+        <div class="table-wrap">
+          <table class="table" aria-label="Session list">
+            <thead>
+              <tr>
+                <th><button type="button">Customer</button></th>
+                <th><button type="button">Sessions</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-item>
+                <td>Sofia Chen</td>
+                <td>14</td>
+              </tr>
+              <tr data-item>
+                <td>Alex Morgan</td>
+                <td>5</td>
+              </tr>
+              <tr data-item>
+                <td>Mia Patel</td>
+                <td>9</td>
+              </tr>
+              <tr data-item>
+                <td>Lucas Reed</td>
+                <td>12</td>
+              </tr>
+              <tr data-item>
+                <td>Ava Brown</td>
+                <td>7</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty" hidden>No matching customers.</div>
+        <nav class="pagination" aria-label="Result pages"></nav>
+      </div>
+    </div>
+  </section>
+  <section class="card example" id="charts" data-group="Data display">
+    <div class="between">
+      <h2><a href="#charts">Charts</a></h2>
+    </div>
+    <p class="description">
+      Set --value on each bar as a percentage of the scale.
+    </p>
+    <div class="preview">
+      <div
+        class="bar-chart"
+        role="img"
+        aria-label="Orders from January to June: 35, 61, 44, 78, 62, 80"
+      >
+        <span style="--value: 35%">Jan</span
+        ><span style="--value: 61%">Feb</span
+        ><span style="--value: 44%">Mar</span
+        ><span style="--value: 78%">Apr</span
+        ><span style="--value: 62%">May</span
+        ><span style="--value: 80%">Jun</span>
+      </div>
+    </div>
+  </section>
+</div>

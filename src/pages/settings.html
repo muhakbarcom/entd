@@ -1,0 +1,39 @@
+﻿<div class="between heading">
+  <div>
+    <h1>Settings</h1>
+    <p>Preferences are saved in this browser when storage is available.</p>
+  </div>
+</div>
+<form class="card stack sheet">
+  <div class="between">
+    <h2>Appearance</h2>
+    <button
+      type="button"
+      class="btn btn-sm open-theme"
+      aria-haspopup="dialog"
+      aria-controls="customizer"
+    >
+      Customize theme
+    </button>
+  </div>
+  <label class="control"
+    >Theme<select name="theme" class="field">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="system">System</option>
+    </select></label
+  >
+  <hr />
+  <h2>Notification preferences</h2>
+  <p>Sample preferences only. No messages are sent.</p>
+  <label class="choice"
+    ><input type="checkbox" name="booking" role="switch" checked />New
+    bookings</label
+  ><label class="choice"
+    ><input type="checkbox" name="invoice" role="switch" checked />Payment
+    updates</label
+  ><label class="choice"
+    ><input type="checkbox" name="digest" role="switch" />Weekly summary</label
+  >
+  <div><button class="btn btn-primary">Save settings</button></div>
+</form>

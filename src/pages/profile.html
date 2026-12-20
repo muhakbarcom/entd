@@ -1,0 +1,42 @@
+﻿<div class="between heading">
+  <div>
+    <h1>Profile</h1>
+    <p>Your public workspace details.</p>
+  </div>
+</div>
+<div class="page-grid">
+  <section class="card stack sheet">
+    <div class="row">
+      <span class="avatar avatar-lg" id="avatar">AM</span>
+      <div>
+        <h2 id="display"></h2>
+        <p id="role"></p>
+      </div>
+    </div>
+    <hr />
+    <p id="bio"></p>
+    <a href="settings.html">Account settings →</a>
+  </section>
+  <form class="card stack sheet">
+    <h2>Edit profile</h2>
+    <label class="control"
+      >Display name<input
+        name="fullName"
+        class="field"
+        value="Alex Morgan"
+        required
+        maxlength="50"
+        pattern=".*\S.*" /></label
+    ><label class="control"
+      >Job title<input
+        name="job"
+        class="field"
+        value="Administrator"
+        required
+        maxlength="60" /></label
+    ><label class="control"
+      >About<textarea class="field" name="about" rows="4" maxlength="240">
+Managing studio bookings and the photography team.</textarea></label
+    ><button class="btn btn-primary">Save profile</button>
+  </form>
+</div>

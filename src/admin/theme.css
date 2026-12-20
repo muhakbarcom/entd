@@ -1,0 +1,279 @@
+﻿[data-accent="indigo"] {
+  --paint: #5246d9;
+  --night: #afa7ff;
+}
+[data-accent="blue"] {
+  --paint: #185bc7;
+  --night: #91bfff;
+}
+[data-accent="teal"] {
+  --paint: #00756e;
+  --night: #66d9ca;
+}
+[data-accent="forest"] {
+  --paint: #367326;
+  --night: #a0d98f;
+}
+[data-accent="rose"] {
+  --paint: #b72960;
+  --night: #ff9fc4;
+}
+[data-accent="amber"] {
+  --paint: #9b550d;
+  --night: #ffc17d;
+}
+:root[data-accent]:not([data-accent="indigo"]) {
+  --entd-action: var(--paint);
+  --entd-primary: var(--paint);
+  --entd-action-hover: color-mix(in srgb, var(--paint), black 16%);
+  --entd-soft: color-mix(in srgb, var(--entd-primary) 10%, var(--entd-surface));
+}
+:root[data-accent]:not([data-accent="indigo"])[data-theme="dark"] {
+  --entd-primary: var(--night);
+  --entd-soft: color-mix(in srgb, var(--night) 16%, var(--entd-surface));
+}
+[data-corners="square"] {
+  --entd-radius: 6px;
+  --entd-brand: 5px;
+  --entd-control: 4px;
+  --entd-nav: 4px;
+}
+[data-corners="round"] {
+  --entd-radius: 24px;
+  --entd-brand: 16px;
+  --entd-control: 20px;
+  --entd-nav: 18px;
+}
+[data-sidebar="tinted"] :is(aside, .mini-window > div:first-child) {
+  background: color-mix(in srgb, var(--entd-soft) 54%, var(--entd-surface));
+}
+[data-sidebar="tinted"] aside nav [aria-current="page"] {
+  background: var(--entd-surface);
+  box-shadow: 0 1px 4px #17243912;
+}
+[data-sidebar="midnight"] :is(aside, .mini-window > div:first-child) {
+  --entd-text: #f2f5ff;
+  --entd-muted: #bcc8dd;
+  --entd-surface: #152038;
+  --entd-border: #32405a;
+  --entd-bg: #202e48;
+  --entd-primary: var(--night);
+  --entd-soft: color-mix(in srgb, var(--night) 18%, #152038);
+  color: var(--entd-text);
+  background: var(--entd-surface);
+}
+[data-density="compact"] .shell main {
+  gap: 16px;
+  padding-top: 18px;
+}
+[data-density="compact"]
+  .shell
+  :is(.metrics, .charts, .page-grid, .catalog, .sheet) {
+  gap: 12px;
+}
+[data-density="compact"] .shell .card {
+  padding: 14px;
+}
+[data-density="compact"] .shell .stat-card {
+  min-height: 116px;
+}
+[data-density="compact"] .shell :is(td, th, .record) {
+  padding-block: 8px;
+}
+[data-density="compact"] aside nav a {
+  margin: 2px 0;
+  height: 30px;
+}
+[data-density="compact"] aside nav small {
+  margin-block: 14px 6px;
+}
+[data-density="compact"] .shell :is(.field, .btn:not(.btn-lg, .btn-sm)) {
+  min-height: 34px;
+}
+[data-density="compact"] .mini-window > div {
+  gap: 4px;
+}
+html:has(#customizer[open]) {
+  overflow: hidden;
+}
+#customizer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  padding: 0;
+  margin: 0;
+  width: min(390px, 100%);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  border: 0;
+  background: var(--entd-surface);
+  color: var(--entd-text);
+  box-shadow: -12px 0 48px #0c183b1a;
+}
+#customizer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+#customizer::backdrop {
+  background: #0b173e55;
+}
+.theme-top,
+.theme-bottom {
+  padding: 18px 22px;
+  border-block-end: 1px solid var(--entd-border);
+}
+.theme-bottom {
+  border-top: 1px solid var(--entd-border);
+  border-bottom: none;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+.theme-options {
+  padding: 22px;
+  gap: 24px;
+  overflow: auto;
+  align-content: start;
+  overscroll-behavior: contain;
+}
+#theme-controls {
+  gap: 22px;
+}
+#theme-controls fieldset {
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+#theme-controls legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#theme-controls fieldset div {
+  display: flex;
+  gap: 7px;
+  justify-content: space-between;
+}
+#theme-controls button {
+  border: 1px solid var(--entd-border);
+  border-radius: var(--entd-control);
+  background: var(--entd-surface);
+  padding: 10px 4px;
+  color: var(--entd-muted);
+  font-size: 12px;
+  font-weight: 600;
+  flex: 1;
+}
+#theme-controls button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--entd-primary);
+  background: var(--entd-soft);
+  color: var(--entd-primary);
+}
+#theme-controls button[data-accent] {
+  flex: 0 1 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 0;
+  background: var(--paint);
+  border: 3px solid var(--entd-surface);
+  padding: 0;
+  position: relative;
+}
+#theme-controls button[data-accent][aria-pressed="true"] {
+  outline: 2px solid var(--entd-primary);
+}
+#theme-controls button[data-accent][aria-pressed="true"]:after {
+  content: "✓";
+  color: white;
+  font-size: 15px;
+}
+#theme-controls button[data-accent]:focus-visible {
+  outline: 2px dashed var(--entd-text);
+  outline-offset: 3px;
+}
+#theme-note {
+  font-size: 12px;
+}
+.mini-window {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  background: var(--entd-bg);
+  border: 1px solid var(--entd-border);
+  border-radius: var(--entd-radius);
+  overflow: hidden;
+}
+.mini-window > div {
+  padding: 13px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.mini-window > div:first-child {
+  background: var(--entd-surface);
+  border-right: 1px solid var(--entd-border);
+}
+.mini-window b {
+  height: 7px;
+  border-radius: var(--entd-nav);
+  background: var(--entd-border);
+}
+.mini-window b:first-child {
+  background: var(--entd-primary);
+}
+.mini-window > div + div {
+  grid-template-columns: repeat(3, 1fr);
+}
+.mini-window > div + div b {
+  height: 26px;
+}
+.mini-window svg {
+  grid-column: 1/-1;
+  background: var(--entd-surface);
+  width: 100%;
+  height: 52px;
+  padding: 5px;
+  border-radius: var(--entd-control);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #customizer[open] {
+    animation: reveal-theme 0.2s ease-out;
+  }
+  @keyframes reveal-theme {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  .btn,
+  .field,
+  aside nav a,
+  .calendar-grid button {
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+}
+@media print {
+  #customizer {
+    display: none !important;
+  }
+}
+#customizer button {
+  font-family: inherit;
+}
+@media (max-height: 740px) {
+  .mini-window {
+    display: none;
+  }
+  .theme-options,
+  #theme-controls {
+    gap: 16px;
+  }
+  .theme-options {
+    padding-block: 14px;
+  }
+  .theme-top,
+  .theme-bottom {
+    padding-block: 12px;
+  }
+}

@@ -1,0 +1,41 @@
+﻿<div class="stack sheet no-print" id="ledger">
+  <div class="between heading">
+    <div>
+      <h1>Invoices</h1>
+      <p>Review and print individual invoices.</p>
+    </div>
+  </div>
+  <section class="card stack sheet" data-entd-pages="6">
+    <input
+      class="field"
+      type="search"
+      aria-label="Search invoices"
+      placeholder="Search invoices"
+    />
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><button>Invoice</button></th>
+            <th><button>Customer</button></th>
+            <th><button>Service</button></th>
+            <th><button>Total</button></th>
+            <th><button>Payment</button></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="empty" hidden>No matching invoices.</div>
+    <nav class="pagination" aria-label="Pages"></nav>
+  </section>
+</div>
+<section id="invoice" class="card stack sheet" hidden>
+  <div class="between no-print">
+    <a href="#">← All invoices</a
+    ><button id="print" class="btn btn-primary">
+      <i data-lucide="printer"></i>Print invoice
+    </button>
+  </div>
+  <div id="receipt" class="stack sheet"></div>
+</section>

@@ -1,0 +1,58 @@
+﻿<div class="between heading">
+  <div>
+    <h1>Dashboard</h1>
+    <p><time id="today"></time> · Photography business overview</p>
+  </div>
+  <div class="row">
+    <label class="year field"
+      ><i data-lucide="calendar"></i
+      ><select aria-label="Order trends year" id="year"></select></label
+    ><button id="export" class="btn btn-primary">
+      <i data-lucide="download"></i>Export orders
+    </button>
+  </div>
+</div>
+<div class="metrics"></div>
+<div class="charts">
+  <section class="card">
+    <div class="between">
+      <div>
+        <h2>Order trends</h2>
+        <p id="period"></p>
+      </div>
+      <div class="row tools">
+        <div class="row">
+          <span class="legend" id="current"></span
+          ><span class="legend" id="previous"></span>
+        </div>
+        <div class="segments" role="group" aria-label="Trend range">
+          <button>Jan–Jun</button><button>Jul–Dec</button
+          ><button>12 months</button>
+        </div>
+      </div>
+    </div>
+    <div id="graph"></div>
+  </section>
+  <section class="card status">
+    <h2>Order status</h2>
+    <p>All orders by status</p>
+    <div class="breakdown">
+      <div class="ring">
+        <div><strong>1,284</strong>Orders</div>
+      </div>
+      <div id="channels"></div>
+    </div>
+  </section>
+</div>
+<section class="card">
+  <div class="between">
+    <div class="row">
+      <h2>Recent orders</h2>
+      <button id="clear" class="badge" hidden></button>
+    </div>
+    <a href="orders.html" class="row"
+      >View all orders <i data-lucide="arrow-right"></i
+    ></a>
+  </div>
+  <div id="orders"></div>
+</section>

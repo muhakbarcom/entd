@@ -1,0 +1,33 @@
+﻿<div class="stack sheet no-print" id="ledger">
+  <div class="between heading">
+    <div>
+      <h1>Transactions</h1>
+      <p>Payment history for studio orders.</p>
+    </div>
+  </div>
+  <section class="card stack sheet" data-entd-pages="6">
+    <input
+      class="field"
+      type="search"
+      aria-label="Search transactions"
+      placeholder="Search transactions"
+    />
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><button>Transaction</button></th>
+            <th><button>Invoice</button></th>
+            <th><button>Customer</button></th>
+            <th><button>Service</button></th>
+            <th><button>Total</button></th>
+            <th><button>Payment</button></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="empty" hidden>No matching transactions.</div>
+    <nav class="pagination" aria-label="Pages"></nav>
+  </section>
+</div>

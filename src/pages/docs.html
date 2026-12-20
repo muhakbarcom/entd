@@ -1,0 +1,43 @@
+﻿<div class="between heading">
+  <div>
+    <h1>Documentation</h1>
+    <p>Build a dashboard with ENTD Core and plain HTML.</p>
+  </div>
+</div>
+<div class="page-grid">
+  <section class="card stack sheet">
+    <h2>Getting started</h2>
+    <p>
+      Open index.html alongside the assets folder. No server is required for the
+      built pages.
+    </p>
+    <hr />
+    <h2>Use Core independently</h2>
+    <p>
+      Copy entd.css and entd.js into your assets folder. Add these tags to the
+      document head.
+    </p>
+    <pre>
+&lt;link rel="stylesheet" href="assets/entd.css"&gt;
+&lt;script defer src="assets/entd.js"&gt;&lt;/script&gt;</pre>
+    <a href="components.html">Browse component examples →</a>
+  </section>
+  <section class="card stack sheet">
+    <h2>Customize the theme</h2>
+    <p>
+      Set your own colors in src/admin/custom.css. Keep the dark theme overrides
+      in the same file.
+    </p>
+    <pre>
+:root {
+  --entd-primary: #5246d9;
+  --entd-radius: 15px;
+}</pre>
+    <h2>Develop locally</h2>
+    <p>
+      Run npm ci and npm run dev from the source folder. Add pages in src/pages
+      and register them in build.mjs. Run npm run build to regenerate dist.
+    </p>
+    <a href="blank.html">Open the starter page →</a>
+  </section>
+</div>

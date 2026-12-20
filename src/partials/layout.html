@@ -1,0 +1,126 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+    <meta
+      name="description"
+      content="ENTD — Simple Admin Dashboard Template. Responsive HTML, CSS and vanilla JavaScript with offline demos and customizable themes."
+    />
+    <title>{{title}} | ENTD</title>
+    <link rel="stylesheet" href="assets/entd.css" />
+    <link rel="stylesheet" href="assets/admin.css" />
+    <link rel="stylesheet" href="assets/pages.css" />
+    <link rel="stylesheet" href="assets/theme.css" />
+    <link rel="stylesheet" href="assets/custom.css" />
+    <script src="assets/entd.js"></script>
+    <script src="assets/theme.js"></script>
+    <script defer src="assets/lucide.js"></script>
+    {{#if simple}}
+    <script defer src="assets/standalone.js"></script>
+    {{else}} {{#if catalog}}
+    <script defer src="assets/catalog.js"></script>
+    {{/if}}
+    <script defer src="assets/admin.js"></script>
+    {{#if orders}}
+    <script defer src="assets/orders-data.js"></script>
+    {{/if}} {{#if dashboard}}
+    <script defer src="assets/dashboard.js"></script>
+    {{/if}} {{#if script}}
+    <script defer src="assets/{{script}}.js"></script>
+    {{/if}} {{/if}}
+  </head>
+  <body data-page="{{name}}">
+    {{#if simple}}
+    <main class="standalone">
+      <div class="auth-shell">
+        <div class="scene">{{> scene}}</div>
+        <section class="card stack">
+          <div class="between">
+            {{> brand}}<button
+              class="btn open-theme"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="customizer"
+              aria-label="Customize theme"
+              title="Customize theme"
+            >
+              <i data-lucide="sliders-horizontal"></i>
+            </button>
+          </div>
+          {{> page}}<a class="return-link" href="examples.html"
+            >← Page examples</a
+          >
+        </section>
+      </div>
+    </main>
+    {{else}}
+    <aside id="sidebar">
+      {{> brand}}
+      <details class="workspace">
+        <summary>
+          <i data-lucide="panels-top-left"></i>ENTD Admin<i
+            data-lucide="chevrons-up-down"
+          ></i>
+        </summary>
+        <div class="card">
+          <a href="index.html">Admin dashboard</a>{{#unless starter}}<a
+            href="components.html"
+            >ENTD Core</a
+          >{{/unless}}
+        </div>
+      </details>
+      <nav>
+        {{#each groups}}<small>{{section}}</small>{{#each links}}
+        <a
+          href="{{id}}.html"
+          aria-current="{{#if active}}page{{else}}false{{/if}}"
+          ><i data-lucide="{{icon}}"></i>{{label}}</a
+        >{{/each}}{{/each}}
+      </nav>
+      <a class="profile" href="{{#if starter}}index{{else}}profile{{/if}}.html">
+        <b>AM</b>
+        <div>Alex Morgan<span>Administrator</span></div>
+      </a>
+    </aside>
+    <div class="shell">
+      <header>
+        <div class="row">
+          <button
+            id="menu"
+            class="btn"
+            aria-controls="sidebar"
+            aria-expanded="true"
+            aria-label="Toggle navigation"
+          >
+            <i data-lucide="panel-left"></i>
+          </button>
+          <span>ENTD Admin</span><i data-lucide="chevron-right"></i>{{title}}
+        </div>
+        <div class="row">
+          <span id="connection"></span
+          ><button
+            class="btn"
+            data-entd-toggle="theme"
+            aria-label="Toggle light and dark theme"
+          >
+            <i data-lucide="moon"></i><i data-lucide="sun"></i></button
+          ><button
+            class="btn open-theme"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="customizer"
+            aria-label="Customize theme"
+            title="Customize theme"
+          >
+            <i data-lucide="sliders-horizontal"></i>
+          </button>
+        </div>
+      </header>
+      <div class="backdrop"></div>
+      <main>{{> page}}</main>
+    </div>
+    {{/if}} {{> customizer}}
+  </body>
+</html>
